@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FIXMOVIL | Productos</title>
+
+<style>
+:root{
+  --blue:#2dabff;
+  --text:#111;
+  --muted:#666;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --danger-bg:#fde8e8;
+  --danger-border:#ef4444;
+  --glow:0 10px 30px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  margin:0;
+  background:#fff;
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:26px;
+  font-weight:bold;
+  color:var(--blue);
+  letter-spacing:2px;
+}
+nav a{
+  margin:0 12px;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  padding:70px 40px;
+  text-align:center;
+}
+.hero h1{
+  font-size:42px;
+  margin:0;
+  letter-spacing:3px;
+}
+
+/* ===== CONTENIDO ===== */
+.container{padding:40px}
+
+.search-box{
+  max-width:420px;
+  margin:0 auto 50px;
+}
+.search-box input{
+  width:100%;
+  padding:14px 18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:14px;
+}
+
+/* ===== FONDO CON IMAGEN ===== */
+.products-wrapper{
+  position:relative;
+  padding:40px;
+  border-radius:28px;
+  overflow:hidden;
+}
+
+.products-wrapper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://scontent.flim19-1.fna.fbcdn.net/v/t39.30808-6/502895488_1261110699352677_3188233066567896811_n.png") center / contain no-repeat;
+  opacity:0.08; /* 🔥 ajusta la transparencia aquí */
+  z-index:0;
+}
+
+/* ===== GRID ===== */
+.products{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:30px;
+}
+
+/* ===== CARD ===== */
+.card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px 24px;
+  box-shadow:var(--glow);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.card h3{
+  font-size:15px;
+  margin:0 0 12px;
+  letter-spacing:1px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--blue);
+}
+
+/* 🔴 SIN STOCK */
+.card.no-stock{
+  background:var(--danger-bg);
+  border:2px solid var(--danger-border);
+}
+
+/* ➕ BOTÓN */
+.plus{
+  position:absolute;
+  bottom:18px;
+  right:18px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--blue);
+  color:#fff;
+  font-size:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(45,171,255,.6);
+}
+
+/* ❌ DESACTIVADO */
+.plus.disabled{
+  background:#aaa;
+  box-shadow:none;
+  cursor:not-allowed;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:80px;
+  padding:40px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FIXMOVIL</div>
+  <nav>
+    <a href="#">INICIO</a>
+    <a href="#">PRODUCTOS</a>
+    <a href="#">CONTACTO</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>PRODUCTOS</h1>
+</section>
+
+<div class="container">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Buscar modelo...">
+  </div>
+
+  <div class="products-wrapper">
+    <div class="products" id="productList"></div>
+  </div>
+</div>
+
+<footer>
+  © 2026 FIXMOVIL – Catálogo interno
+</footer>
+
+<script>
+const rawTXT = `
+
+
+MODELO: Honor 400 Lite-X70I Amoled
+CANTIDAD: 2
+PRECIO: 165
+
+MODELO: Honor 8X
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Honor X6-X6S-X8 5G-Honor 70 Lite
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Honor X6A-X5B-X5 Plus
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Honor X6B
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Honor X6C
+CANTIDAD: 6
+PRECIO: 55
+
+MODELO: Honor X7-X7 2020
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Honor X7A
+CANTIDAD: 9
+PRECIO: 45
+
+MODELO: Honor X7B
+CANTIDAD: 7
+PRECIO: 50
+
+MODELO: Honor X7C-X6B 5G
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Honor X8
+CANTIDAD: 7
+PRECIO: 48
+
+MODELO: Honor X8 Con Base
+CANTIDAD: 3
+PRECIO: 60
+
+MODELO: Honor X8A-Honor 90 Lite
+CANTIDAD: -1
+PRECIO: 50
+
+MODELO: Honor X8A-Honor 90 Lite Con Base
+CANTIDAD: 6
+PRECIO: 60
+
+MODELO: Honor X8B-X8C-200 Lite Amoled
+CANTIDAD: 4
+PRECIO: 125
+
+MODELO: Honor X9 Original
+CANTIDAD: 2
+PRECIO: 60
+
+MODELO: Huawei Nova Y60
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Huawei G Play Mini
+CANTIDAD: 2
+PRECIO: 35
+
+MODELO: Huawei Nova 5T
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Huawei Nova 8I-Honor X20-Honor 50 Lite
+CANTIDAD: 10
+PRECIO: 50
+
+MODELO: Huawei Nova Plus
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Huawei Nova Y70
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Huawei P10 Lite
+CANTIDAD: 1
+PRECIO: 35
+
+MODELO: Huawei P20 Lite
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Huawei P30 Amoled
+CANTIDAD: 0
+PRECIO: 150
+
+MODELO: Huawei P30 Lite Copia
+CANTIDAD: 8
+PRECIO: 45
+
+MODELO: Huawei P30 Lite Original
+CANTIDAD: 0
+PRECIO: 55
+
+MODELO: Huawei P40 Lite
+CANTIDAD: 1
+PRECIO: 40
+
+MODELO: Huawei P8 Lite Negro
+CANTIDAD: 2
+PRECIO: 35
+
+MODELO: Huawei P9 Lite Smart-Negro
+CANTIDAD: 6
+PRECIO: 35
+
+MODELO: Huawei Psmart 2018 Original
+CANTIDAD: 0
+PRECIO: 40
+
+MODELO: Huawei Psmart 2019 Copia
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Huawei Psmart 2019 Original
+CANTIDAD: 3
+PRECIO: 55
+
+MODELO: Huawei Y5 2017-Y5 Pro
+CANTIDAD: 1
+PRECIO: 40
+
+MODELO: Huawei Y5 2018 / Y5P
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Huawei Y5 2019
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Huawei Y5 Ii Negro
+CANTIDAD: 1
+PRECIO: 35
+
+MODELO: Huawei Y6
+CANTIDAD: 6
+PRECIO: 35
+
+MODELO: Huawei Y6 2018
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Huawei Y6 2019
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Huawei Y6P
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Huawei Y7 2018 Negro-Y7 Pro
+CANTIDAD: 6
+PRECIO: 45
+
+MODELO: Huawei Y7 2019
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Huawei Y7 Negro
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Huawei Y7A / P Smart 2021
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Huawei Y7P
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Huawei Y8P Incell
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Huawei Y9 2018
+CANTIDAD: 12
+PRECIO: 45
+
+MODELO: Huawei Y9 2019-Y8S Copia
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Huawei Y9 2019-Y8S Original
+CANTIDAD: 8
+PRECIO: 55
+
+MODELO: Huawei Y9 Prime 2019-Y9S-Honor 9X Copia
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Huawei Y9 Prime 2019-Y9S-Honor 9X Original
+CANTIDAD: 3
+PRECIO: 55
+
+MODELO: Huawei Y9A
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: iPhone 11
+CANTIDAD: 3
+PRECIO: 75
+
+MODELO: iPhone 6S Negro
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: iPhone 7 Plus Negro
+CANTIDAD: 0
+PRECIO: 60
+
+MODELO: iPhone 7G Negro
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: iPhone 8 Plus
+CANTIDAD: 0
+PRECIO: 60
+
+MODELO: iPhone 8G Negro
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: iPhone X Amoled
+CANTIDAD: 0
+PRECIO: 100
+
+MODELO: iPhone Xr (Gx)
+CANTIDAD: 0
+PRECIO: 75
+
+MODELO: iPhone Xs Amoled
+CANTIDAD: 0
+PRECIO: 100
+
+MODELO: Lcd Altron Con Chip
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Lcd Samsung T113-T110
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Lg G4 Stylus C/B
+CANTIDAD: 6
+PRECIO: 55
+
+MODELO: P.Lg G4 Stylus
+CANTIDAD: 5
+PRECIO: 50
+
+MODELO: Lg K10 C/B
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Lg K20-K20 Plus C/B
+CANTIDAD: 0
+PRECIO: 40
+
+MODELO: Lg K200
+CANTIDAD: 6
+PRECIO: 55
+
+MODELO: Lg K22
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Lg K4 2017 C/B
+CANTIDAD: 5
+PRECIO: 40
+
+MODELO: Lg K40
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Lg K40S
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Lg K41S
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Lg K42-K52-K62
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Lg K5 C/B
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Lg K50-Q60
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Lg K50S-K51
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Lg K51S
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Lg K61
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Lg Stylus 2 C/B
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Motorola E13
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Motorola E20
+CANTIDAD: 7
+PRECIO: 45
+
+MODELO: Motorola E22-E22I
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Motorola E30-E40
+CANTIDAD: 6
+PRECIO: 45
+
+MODELO: Motorola E32-G22 Original
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Motorola E4 Plus
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Motorola E5 Plus
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Motorola E6 Plus
+CANTIDAD: 2
+PRECIO: 43
+
+MODELO: Motorola E6S-E6I
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Motorola E7 / E7I Power / E7 Power
+CANTIDAD: 10
+PRECIO: 45
+
+MODELO: Motorola E7 Plus / G9 Play
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Motorola Edge 20 Lite Amoled
+CANTIDAD: 5
+PRECIO: 130
+
+MODELO: Motorola G04-G04S-E14-G24-G24 Power Original
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Motorola G05 / G15 / E15 / G35 / G45 / G55 / G75 / G85
+CANTIDAD: 14
+PRECIO: 48
+
+MODELO: Motorola G10-G20-G30
+CANTIDAD: 8
+PRECIO: 45
+
+MODELO: Motorola G100
+CANTIDAD: 7
+PRECIO: 65
+
+MODELO: Motorola G13-G23-G34 5G-G53 5G
+CANTIDAD: 7
+PRECIO: 45
+
+MODELO: Motorola G14-G54
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Motorola G2 C/B
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Motorola G200
+CANTIDAD: 5
+PRECIO: 70
+
+MODELO: Motorola G3
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Motorola G31-G41-G71 Amoled
+CANTIDAD: 1
+PRECIO: 110
+
+MODELO: Motorola G31-G41-G71 Incell
+CANTIDAD: 2
+PRECIO: 60
+
+MODELO: Motorola G32-G73
+CANTIDAD: 10
+PRECIO: 50
+
+MODELO: Motorola G50 4G
+CANTIDAD: 9
+PRECIO: 45
+
+MODELO: Motorola G50 5G
+CANTIDAD: 7
+PRECIO: 48
+
+MODELO: Motorola G51 5G-G60S-G60
+CANTIDAD: 1
+PRECIO: 48
+
+MODELO: Motorola G6 Play-E5
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Motorola G6 Plus
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Motorola G7 Plus-G7
+CANTIDAD: 5
+PRECIO: 50
+
+MODELO: Motorola G7 Power
+CANTIDAD: 6
+PRECIO: 45
+
+MODELO: Motorola G75
+CANTIDAD: 3
+PRECIO: 60
+
+MODELO: Motorola G8
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Motorola G8 Plus
+CANTIDAD: 4
+PRECIO: 48
+
+MODELO: Motorola G8 Power
+CANTIDAD: 3
+PRECIO: 48
+
+MODELO: Motorola G8 Power Lite
+CANTIDAD: 8
+PRECIO: 48
+
+MODELO: Motorola G9 Plus
+CANTIDAD: 5
+PRECIO: 48
+
+MODELO: Motorola G9 Power
+CANTIDAD: 2
+PRECIO: 48
+
+MODELO: Motorola One Fusion
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Motorola One Macro / G8 Play
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Motorola One Vision = Action
+CANTIDAD: 9
+PRECIO: 110
+
+MODELO: Nokia 3.1
+CANTIDAD: 2
+PRECIO: 70
+
+MODELO: Nokia 5
+CANTIDAD: 2
+PRECIO: 55
+
+MODELO: Nokia 5.1
+CANTIDAD: 2
+PRECIO: 65
+
+MODELO: Nokia 6
+CANTIDAD: 1
+PRECIO: 55
+
+MODELO: Nokia 6.1
+CANTIDAD: 3
+PRECIO: 55
+
+MODELO: Nokia 6.1 Plus
+CANTIDAD: 0
+PRECIO: 55
+
+MODELO: Oppo A16-A16S-A54S
+CANTIDAD: 9
+PRECIO: 45
+
+MODELO: Oppo A53-A32-A33-Realme 7I-C17
+CANTIDAD: 6
+PRECIO: 55
+
+MODELO: Oppo A54 4G / Oppo A55 4G / A95 4G
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Oppo A77-A57-A97 4G-A17 5G-A18-A38-A58-A78 5G
+CANTIDAD: 10
+PRECIO: 45
+
+MODELO: Oppo A78 4G Amoled
+CANTIDAD: 6
+PRECIO: 145
+
+MODELO: Oppo A78 4G Incell
+CANTIDAD: 2
+PRECIO: 60
+
+MODELO: Oppo Reno 12F Incell
+CANTIDAD: 2
+PRECIO: 70
+
+MODELO: Oppo Reno 6 Lite Incell
+CANTIDAD: 0
+PRECIO: 55
+
+MODELO: Oppo Reno 7 4G Amoled
+CANTIDAD: 1
+PRECIO: 140
+
+MODELO: Oppo Reno 7 4G Incell
+CANTIDAD: 0
+PRECIO: 55
+
+MODELO: Realme 6 Pro
+CANTIDAD: 3
+PRECIO: 85
+
+MODELO: Realme 7 Pro Incell
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Realme 9-9 Pro Incell
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Realme 9I-8I
+CANTIDAD: 4
+PRECIO: 50
+
+MODELO: Realme C11 2021-C20 2021-C21 2021
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Realme C21Y / C25 Y
+CANTIDAD: 7
+PRECIO: 45
+
+MODELO: Realme C3-6I-Oppo A9 2020-Oppo A5 2020
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Realme C30S
+CANTIDAD: 7
+PRECIO: 45
+
+MODELO: Realme C31-C35
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Realme C33-C30 2022-C30 F
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Realme C53
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Realme C55-Oppo A58 4G-A79 5G
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Samsung A01 Core
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung A01 M
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung A02S/A03S/A03/A04E
+CANTIDAD: 7
+PRECIO: 40
+
+MODELO: Samsung A03 Core
+CANTIDAD: 4
+PRECIO: 43
+
+MODELO: Samsung A04
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Samsung A04S
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Samsung A05
+CANTIDAD: 4
+PRECIO: 50
+
+MODELO: Samsung A05S
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Samsung A06 Original
+CANTIDAD: 6
+PRECIO: 45
+
+MODELO: Samsung A10
+CANTIDAD: 4
+PRECIO: 40
+
+MODELO: Samsung A10E
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Samsung A10S
+CANTIDAD: 11
+PRECIO: 40
+
+MODELO: Samsung A11
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Samsung A12-A02-12 5F-12 7F-A32 5G
+CANTIDAD: 4
+PRECIO: 40
+
+MODELO: Samsung A13 4G
+CANTIDAD: 6
+PRECIO: 45
+
+MODELO: Samsung A14 4G
+CANTIDAD: 4
+PRECIO: 50
+
+MODELO: Samsung A14 5G
+CANTIDAD: 4
+PRECIO: 50
+
+MODELO: Samsung A15 Amoled C/B
+CANTIDAD: 6
+PRECIO: 120
+
+MODELO: Samsung A15 Incell C/B
+CANTIDAD: 8
+PRECIO: 55
+
+MODELO: Samsung A16 4G-5G Incell
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Samsung A16 4G Amoled
+CANTIDAD: 4
+PRECIO: 140
+
+MODELO: Samsung A16 4G Amoled C/B
+CANTIDAD: 0
+PRECIO: 145
+
+MODELO: Samsung A16 4G Incell C/B
+CANTIDAD: 9
+PRECIO: 60
+
+MODELO: Samsung A20 Amoled C/B
+CANTIDAD: 3
+PRECIO: 85
+
+MODELO: Samsung A20 Incell C/B
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Samsung A20S
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Samsung A20S C/B
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Samsung A21
+CANTIDAD: 10
+PRECIO: 50
+
+MODELO: Samsung A21S
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Samsung A21S C/B
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Samsung A22 4G Amoled C/B
+CANTIDAD: 1
+PRECIO: 85
+
+MODELO: Samsung A22 4G Incell C/B
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Samsung A22 5G
+CANTIDAD: 11
+PRECIO: 50
+
+MODELO: Samsung A23 4G
+CANTIDAD: 7
+PRECIO: 50
+
+MODELO: Samsung A24 Amoled C/B
+CANTIDAD: 8
+PRECIO: 120
+
+MODELO: Samsung A24 Incell C/B
+CANTIDAD: 3
+PRECIO: 65
+
+MODELO: Samsung A25 Amoled C/B
+CANTIDAD: 4
+PRECIO: 125
+
+MODELO: Samsung A25 Incell C/B
+CANTIDAD: 3
+PRECIO: 60
+
+MODELO: Samsung A26 Incell C/B
+CANTIDAD: 5
+PRECIO: 65
+
+MODELO: Samsung A30S Amoled C/B
+CANTIDAD: 3
+PRECIO: 85
+
+MODELO: Samsung A30S Incell C/B
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Samsung A31 Amoled C/B
+CANTIDAD: 7
+PRECIO: 90
+
+MODELO: Samsung A31 Incell C/B
+CANTIDAD: 9
+PRECIO: 50
+
+MODELO: Samsung A32 4G Amoled C/B
+CANTIDAD: 0
+PRECIO: 90
+
+MODELO: Samsung A32 4G Incell C/B
+CANTIDAD: 4
+PRECIO: 50
+
+MODELO: Samsung A33 5G Amoled C/B
+CANTIDAD: 0
+PRECIO: 120
+
+MODELO: Samsung A33 5G Incell C/B
+CANTIDAD: 0
+PRECIO: 60
+
+MODELO: Samsung A34 5G Amoled C/B
+CANTIDAD: 1
+PRECIO: 120
+
+MODELO: Samsung A34 5G Incell C/B
+CANTIDAD: 4
+PRECIO: 65
+
+MODELO: Samsung A35 Amoled C/B
+CANTIDAD: 3
+PRECIO: 135
+
+MODELO: Samsung A35 Incell C/B
+CANTIDAD: 4
+PRECIO: 70
+
+MODELO: Samsung A36 Amoled C/B
+CANTIDAD: 3
+PRECIO: 150
+
+MODELO: Samsung A36 Incell C/B
+CANTIDAD: 4
+PRECIO: 75
+
+MODELO: Samsung A50/A30 Amoled C/B
+CANTIDAD: 5
+PRECIO: 85
+
+MODELO: Samsung A50/A30 Incell C/B
+CANTIDAD: 5
+PRECIO: 50
+
+MODELO: Samsung A51 Amoled C/B
+CANTIDAD: 1
+PRECIO: 85
+
+MODELO: Samsung A51 Incell C/B
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Samsung A52S Incell C/B
+CANTIDAD: 5
+PRECIO: 65
+
+MODELO: Samsung A52 4G Incell C/B
+CANTIDAD: 1
+PRECIO: 65
+
+MODELO: Samsung A52 4G Amoled C/B
+CANTIDAD: 0
+PRECIO: 100
+
+MODELO: Samsung A53 5G Amoled C/B
+CANTIDAD: 9
+PRECIO: 115
+
+MODELO: Samsung A53 5G Incell C/B
+CANTIDAD: 7
+PRECIO: 60
+
+MODELO: Samsung A54 5G Amoled C/B
+CANTIDAD: 6
+PRECIO: 120
+
+MODELO: Samsung A54 5G Incell C/B
+CANTIDAD: 2
+PRECIO: 65
+
+MODELO: Samsung A55 Amoled C/B
+CANTIDAD: 0
+PRECIO: 130
+
+MODELO: Samsung A55 Incell C/B
+CANTIDAD: 5
+PRECIO: 70
+
+MODELO: Samsung A56 Amoled C/B
+CANTIDAD: 3
+PRECIO: 160
+
+MODELO: Samsung A56 Incell C/B
+CANTIDAD: 6
+PRECIO: 90
+
+MODELO: Samsung A7 2018 Amoled
+CANTIDAD: 0
+PRECIO: 100
+
+MODELO: Samsung A7 2018 Incell
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Samsung A70 Amoled C/B
+CANTIDAD: 0
+PRECIO: 135
+
+MODELO: Samsung A70 Incell C/B
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Samsung A71 Amoled C/B
+CANTIDAD: 1
+PRECIO: 130
+
+MODELO: Samsung A71 Incell C/Base
+CANTIDAD: 4
+PRECIO: 65
+
+MODELO: Samsung A72 Amoled C/B
+CANTIDAD: 6
+PRECIO: 150
+
+MODELO: Samsung A72 Incell C/B
+CANTIDAD: 1
+PRECIO: 65
+
+MODELO: Samsung J1 2016 Incell
+CANTIDAD: 9
+PRECIO: 45
+
+MODELO: Samsung J4-J6 Plus Original
+CANTIDAD: 4
+PRECIO: 42
+
+MODELO: Samsung J4 Amoled
+CANTIDAD: 0
+PRECIO: 70
+
+MODELO: Samsung J4 Incell
+CANTIDAD: 0
+PRECIO: 40
+
+MODELO: Samsung J5 Amoled Negro
+CANTIDAD: 0
+PRECIO: 70
+
+MODELO: Samsung J5 Incell Negro
+CANTIDAD: 1
+PRECIO: 40
+
+MODELO: Samsung J5 Prime Negro
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung J6 Amoled
+CANTIDAD: 3
+PRECIO: 75
+
+MODELO: Samsung J6 Incell
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung J7 Amoled Negro
+CANTIDAD: 0
+PRECIO: 80
+
+MODELO: Samsung J7 Incell
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung J7 Neo Incell
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung J7 Neo Amoled
+CANTIDAD: 0
+PRECIO: 80
+
+MODELO: Samsung J7 Prime Negro
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung J7 Pro Incell
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Samsung J7 Pro Amoled
+CANTIDAD: 0
+PRECIO: 80
+
+MODELO: Samsung Lcd J1 Mini
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Samsung S20 Fe 4G Amoled C/M
+CANTIDAD: 10
+PRECIO: 120
+
+MODELO: Samsung S4 C/B
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Sonny Xa Ultra C/B
+CANTIDAD: 2
+PRECIO: 80
+
+MODELO: Spark 10 Pro-20 Pro-Pova 5-Infinix Hot 30
+CANTIDAD: 7
+PRECIO: 55
+
+MODELO: Spark 20-Spark 20C-Spark Go (2024)-Hot 40I-Pop 8-Infinix Smart 8
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Tecno Pop 7-Pop 7 Pro-Spark 10-Spark 10C-Spark Go (2023)-Infinix Smart 7
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Tecno Spark 6-Camon 16-Pova-Note 8I-Hot 10
+CANTIDAD: 7
+PRECIO: 48
+
+MODELO: Tecno Spark 6 Go-Spark Go (2020)-Infinix Hot 10 Lite-Infinix Smart 5
+CANTIDAD: 10
+PRECIO: 50
+
+MODELO: Vivo V40Se Amoled
+CANTIDAD: 3
+PRECIO: 130
+
+MODELO: Vivo Y03
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Vivo Y11S-Y15A-Y15S-Y20S-Y20-Y20I -
+CANTIDAD: 5
+PRECIO: 55
+
+MODELO: Vivo Y21S-Y21-Y16-Y30
+CANTIDAD: 10
+PRECIO: 45
+
+MODELO: Vivo Y33S-Vivo Y55 5G
+CANTIDAD: 6
+PRECIO: 45
+
+MODELO: Vivo Y53S
+CANTIDAD: 0
+PRECIO: 55
+
+MODELO: Xiaomi Mi 11 Lite Amoled
+CANTIDAD: 2
+PRECIO: 130
+
+MODELO: Xiaomi Mi 11 Lite Incell
+CANTIDAD: 5
+PRECIO: 55
+
+MODELO: Xiaomi Mi 11T Pro Amoled
+CANTIDAD: 2
+PRECIO: 130
+
+MODELO: Xiaomi Mi 11T Pro Incell
+CANTIDAD: 2
+PRECIO: 70
+
+MODELO: Xiaomi Mi A3 Amoled
+CANTIDAD: 3
+PRECIO: 130
+
+MODELO: Xiaomi Mi A3 Incell
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Xiaomi Mi Note 10 Lite Amoled
+CANTIDAD: 7
+PRECIO: 150
+
+MODELO: Xiaomi Note 10 5G-Poco M3 Pro 5G
+CANTIDAD: 10
+PRECIO: 50
+
+MODELO: Xiaomi Note 10 Pro-Note 11 Pro-Note 12 Pro-Poco X4 Pro 5G Amoled
+CANTIDAD: 9
+PRECIO: 115
+
+MODELO: Xiaomi Note 10 Pro-Note 11 Pro-Note 12 Pro-Poco X4 Pro 5G Incell
+CANTIDAD: 0
+PRECIO: 55
+
+MODELO: Xiaomi Note 10/10S Amoled
+CANTIDAD: 2
+PRECIO: 90
+
+MODELO: Xiaomi Note 10/10S/ Incell
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Xiaomi Note 11 4G-Note 11S-Note 12S-Poco M4 Pro 4G Amoled -
+CANTIDAD: 1
+PRECIO: 95
+
+MODELO: Xiaomi Note 11 4G-Note 11S-Note 12S-Poco X4 Pro 4G Incell
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Xiaomi Note 11 5G-Note 11S 5G-Poco M4 Pro 5G
+CANTIDAD: 7
+PRECIO: 50
+
+MODELO: Xiaomi Note 13 4G Amoled
+CANTIDAD: 5
+PRECIO: 115
+
+MODELO: Xiaomi Note 13 4G Incell
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Xiaomi Note 13 Pro-Poco M6 Pro 4G Amoled
+CANTIDAD: 3
+PRECIO: 130
+
+MODELO: Xiaomi Note 13 Pro-Poco M6 Pro 4G Incell
+CANTIDAD: 6
+PRECIO: 60
+
+MODELO: Xiaomi Note 14-Poco M7 Pro Amoled
+CANTIDAD: 1
+PRECIO: 150
+
+MODELO: Xiaomi Note 14-Poco M7 Pro Incell
+CANTIDAD: 5
+PRECIO: 55
+
+MODELO: Xiaomi Note 7
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Xiaomi Note 8
+CANTIDAD: 1
+PRECIO: 45
+
+MODELO: Xiaomi Note 8 Pro
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Xiaomi Note 9 / Redmi 10X
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Xiaomi Note 9 Pro-Note 9S
+CANTIDAD: 0
+PRECIO: 45
+
+MODELO: Xiaomi Poco F3-Mi 11I-Redmi K40-Redmi K40 Pro-Poco F3 Pro-Incell
+CANTIDAD: 1
+PRECIO: 60
+
+MODELO: Xiaomi Poco M3- Redmi 9T
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Xiaomi Poco X3 Gt-Note 10 Pro 5G
+CANTIDAD: 0
+PRECIO: 50
+
+MODELO: Xiaomi Poco X3/X3 Pro
+CANTIDAD: 3
+PRECIO: 60
+
+MODELO: Xiaomi Redmi 10 4G
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Xiaomi Redmi 10 5G-Poco M4 5G-Poco M5 4G
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Xiaomi Redmi 10C-12C
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Xiaomi Redmi 12-13
+CANTIDAD: 5
+PRECIO: 50
+
+MODELO: Xiaomi Redmi 13C-Poco C65
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Xiaomi Redmi 14C-Poco C71 -Poco C75
+CANTIDAD: 7
+PRECIO: 55
+
+MODELO: Xiaomi Redmi 6A
+CANTIDAD: 14
+PRECIO: 45
+
+MODELO: Xiaomi Redmi 7- Note A7
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Xiaomi Redmi 7A
+CANTIDAD: 5
+PRECIO: 50
+
+MODELO: Xiaomi Redmi 8 = Redmi 8A
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Xiaomi Redmi 9-Poco M2
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Xiaomi Redmi 9A / 9C / 10A / 9I / Poco C3
+CANTIDAD: 4
+PRECIO: 40
+
+MODELO: Xiaomi Redmi A1-A2
+CANTIDAD: 2
+PRECIO: 45
+
+MODELO: Xiaomi Redmi A3-Redmi A3X-Poco C61
+CANTIDAD: 4
+PRECIO: 45
+
+MODELO: Xiaomi Redmi A5
+CANTIDAD: 2
+PRECIO: 1
+
+MODELO: Xiaomi Note 12 Amoled
+CANTIDAD: 8
+PRECIO: 115
+
+MODELO: Xiaomi Note 12 Incell
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Xiaomi Note 9T
+CANTIDAD: 18
+PRECIO: 45
+
+MODELO: Zte A3 Lite-Zte L8
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Zte A35E
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Zte A5 2019
+CANTIDAD: 11
+PRECIO: 55
+
+MODELO: Zte A51- A71
+CANTIDAD: 7
+PRECIO: 50
+
+MODELO: Zte A510
+CANTIDAD: 6
+PRECIO: 40
+
+MODELO: Zte A520
+CANTIDAD: 1
+PRECIO: 40
+
+MODELO: Zte A521 C/B
+CANTIDAD: 3
+PRECIO: 45
+
+MODELO: Zte A54-A34
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Zte A55-A35
+CANTIDAD: 8
+PRECIO: 50
+
+MODELO: Zte A6 Max
+CANTIDAD: 5
+PRECIO: 45
+
+MODELO: Zte A602
+CANTIDAD: 4
+PRECIO: 40
+
+MODELO: Zte A612
+CANTIDAD: 6
+PRECIO: 40
+
+MODELO: Zte A7 2020/A5 2020/A7 2019
+CANTIDAD: 9
+PRECIO: 50
+
+MODELO: Zte A73 4G-V50 Smart
+CANTIDAD: 6
+PRECIO: 65
+
+MODELO: Zte A7S 2020
+CANTIDAD: 3
+PRECIO: 50
+
+MODELO: Zte L210 / A31 Plus
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Zte V10 Vita
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Zte V30 Vita / V20 Smart
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Zte V40 Design
+CANTIDAD: 9
+PRECIO: 55
+
+MODELO: Zte V40Vita-A72-V40 Smart-A72S-V41 Smart
+CANTIDAD: 2
+PRECIO: 50
+
+MODELO: Zte V50 Design 4G
+CANTIDAD: 9
+PRECIO: 55
+
+MODELO: Zte V50 Vita
+CANTIDAD: 6
+PRECIO: 50
+
+MODELO: Zte V6
+CANTIDAD: 3
+PRECIO: 40
+
+MODELO: Zte V60 Smart
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Zte V60 Vita
+CANTIDAD: 1
+PRECIO: 50
+
+MODELO: Zte V9 Vita
+CANTIDAD: 0
+PRECIO: 40
+
+MODELO: Zte Vsmart
+CANTIDAD: 2
+PRECIO: 45
+`;
+
+let products = rawTXT.trim().split(/\n\s*\n/).map(b => ({
+  modelo: b.match(/MODELO:\s*(.+)/)?.[1] || '',
+  cantidad: Number(b.match(/CANTIDAD:\s*(\d+)/)?.[1] || 0),
+  precio: Number(b.match(/PRECIO:\s*(\d+)/)?.[1] || 0)
+}));
+
+/* ordenar: disponibles primero */
+products.sort((a,b) => b.cantidad - a.cantidad);
+
+const list = document.getElementById('productList');
+const search = document.getElementById('search');
+
+function wa(modelo){
+  const msg = encodeURIComponent(`${modelo} ¿Me lo puede traer?`);
+  window.open(`https://wa.me/51999999999?text=${msg}`, '_blank');
+}
+
+function render(filter=''){
+  list.innerHTML='';
+  products
+    .filter(p => p.modelo.toLowerCase().includes(filter.toLowerCase()))
+    .forEach(p=>{
+      const card=document.createElement('div');
+      card.className=`card ${p.cantidad===0?'no-stock':''}`;
+      card.innerHTML=`
+        <h3>${p.modelo}</h3>
+        <div class="price">S/${p.precio}</div>
+        <div class="plus ${p.cantidad===0?'disabled':''}"
+          ${p.cantidad===0?'':`onclick="wa('${p.modelo}')"`}>+</div>
+      `;
+      list.appendChild(card);
+    });
+}
+
+search.addEventListener('input',e=>render(e.target.value));
+render();
+</script>
+
+</body>
+</html>
